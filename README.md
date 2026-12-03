@@ -1,4 +1,4 @@
-# Vestio email Lambda
+# Email function
 
 Dedicated transactional email delivery, based on the image optimizer's Java 25
 Gradle wrapper, staged dependency JARs, Lambda container and shared release CI.
@@ -69,16 +69,16 @@ the environment's `live` alias; they have no Resend credentials.
 ```sh
 ./gradlew test stageLambda spotlessCheck
 # Run from this repository; produces Java 25 Lambda image.
-docker build -f docker/Dockerfile -t vestio/email-function:0.1.0 .
+docker build -f docker/Dockerfile -t vestyy/email-function:0.1.0 .
 ```
 
 The handler is `com.vestio.email.EmailLambdaHandler`. CI reuses
 `yola-org/shared-workflows` for checks, ECR releases, tagging and an infra version
-bump using `email_image_tag`. Configure the same AWS/ECR and `INFRA_GITHUB_TOKEN`
+bump using `email_function_image_tag`. Configure the same AWS/ECR and `INFRA_GITHUB_TOKEN`
 secrets/variables as the optimizer repository. This project has no GitHub remote
 yet; choose/create its repository before enabling CI. Existing ECR repositories
-are managed manually in this infrastructure: create `vestio/email-function` and publish the
-first image before applying a Lambda resource referencing it. Match `email_image_tag`
+are managed manually in this infrastructure: create `vestyy/email-function` and publish the
+first image before applying a Lambda resource referencing it. Match `email_function_image_tag`
 to the actual published release (the scaffold starts at `0.1.0`).
 
 ## Rollout
