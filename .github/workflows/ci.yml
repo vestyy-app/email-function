@@ -145,7 +145,7 @@ jobs:
         uses: yola-org/shared-workflows/.github/actions/bump-infra-tag@main
         with:
           component: email-function
-          tf-var-key: email_image_tag
+          tf-var-key: email_function_image_tag
           version: ${{ needs.version.outputs.version }}
           repository: yola-org/aws-infra
           target-branch: dev
