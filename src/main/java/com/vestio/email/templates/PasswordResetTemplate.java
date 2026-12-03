@@ -17,10 +17,10 @@ public final class PasswordResetTemplate implements EmailTemplate<PasswordResetT
     public EmailMessage render(Arguments arguments) {
         String pin = arguments.pin();
         String content = EmailLayout.interpolate(body, Map.of("pin", EmailLayout.escape(pin)));
-        String text = "Votre code de réinitialisation Vestio : " + pin
+        String text = "Votre code de réinitialisation Vestyy : " + pin
                 + "\nIl expire dans 10 minutes. Seul le dernier code envoyé est valide."
                 + "\nSi vous n’avez pas demandé ce code, ignorez cet e-mail. Votre mot de passe reste inchangé.\n";
-        return layout.message("Vestio — réinitialisez votre mot de passe", "Votre code de réinitialisation expire dans 10 minutes.",
+        return layout.message("Vestyy — réinitialisez votre mot de passe", "Votre code de réinitialisation expire dans 10 minutes.",
                 "SÉCURITÉ DE VOTRE COMPTE", "Réinitialisez votre mot de passe", content, text);
     }
 

@@ -36,7 +36,7 @@ class EmailDeliveryTest {
                         .render(new ListingPublishedTemplate.Arguments(UUID.randomUUID(), "<img> $1 {{content}}")));
         for (var message : messages) {
             assertTrue(message.html().startsWith("<!doctype html>"));
-            assertTrue(message.html().contains("vestio<span"));
+            assertTrue(message.html().contains("vestyy<span"));
             assertFalse(message.html().contains("{{heading}}"));
             assertFalse(message.text().isBlank());
         }
@@ -51,7 +51,7 @@ class EmailDeliveryTest {
         var resend = mock(Resend.class);
         var emails = mock(Emails.class);
         when(resend.emails()).thenReturn(emails);
-        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestio <hi@vestyy.com>");
+        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestyy <hi@vestyy.com>");
         for (String type : List.of("welcome", "verification", "password-reset", "password-changed", "listing-published")) {
             var event = event(type);
             delivery.send(event);
@@ -69,7 +69,7 @@ class EmailDeliveryTest {
     @Test
     void skipsExpiredPinsAndRejectsUnsupportedOrMalformedEvents() throws Exception {
         var resend = mock(Resend.class);
-        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestio <hi@vestyy.com>");
+        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestyy <hi@vestyy.com>");
         var expired = event("verification");
         expired.put("expiresAt", Instant.now().minusSeconds(1).toString());
         delivery.send(expired);
@@ -86,7 +86,7 @@ class EmailDeliveryTest {
         var emails = mock(Emails.class);
         when(resend.emails()).thenReturn(emails);
         when(emails.send(any(CreateEmailOptions.class), any(RequestOptions.class))).thenThrow(new ResendException(503, "secret-pin-address"));
-        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestio <hi@vestyy.com>");
+        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestyy <hi@vestyy.com>");
         var failure = assertThrows(IllegalStateException.class, () -> delivery.send(event("welcome")));
         assertNull(failure.getCause());
         assertFalse(failure.getMessage().contains("secret-pin-address"));

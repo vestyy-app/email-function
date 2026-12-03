@@ -19,9 +19,9 @@ public final class PasswordChangedTemplate implements EmailTemplate<PasswordChan
 
         String loginUrl = siteUrl.replaceAll("/+$", "") + "/login";
         String content = EmailLayout.interpolate(body, Map.of("loginUrl", EmailLayout.escape(loginUrl)));
-        String text = "Votre mot de passe Vestio a été modifié.\nConnectez-vous avec votre nouveau mot de passe : " + loginUrl
+        String text = "Votre mot de passe Vestyy a été modifié.\nConnectez-vous avec votre nouveau mot de passe : " + loginUrl
                 + "\nSi vous n’êtes pas à l’origine de cette modification, réinitialisez votre mot de passe et contactez-nous.\n";
-        return layout.message("Vestio — votre mot de passe a été modifié", "Votre mot de passe Vestio a été modifié.",
+        return layout.message("Vestyy — votre mot de passe a été modifié", "Votre mot de passe Vestyy a été modifié.",
                 "SÉCURITÉ DE VOTRE COMPTE", "Votre mot de passe a été modifié", content, text);
     }
 

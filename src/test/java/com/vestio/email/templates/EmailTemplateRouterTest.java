@@ -65,7 +65,7 @@ class EmailTemplateRouterTest {
     @Test
     void malformedRequestCannotReachTheProvider() throws Exception {
         var resend = org.mockito.Mockito.mock(com.resend.Resend.class);
-        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestio <hi@vestyy.com>");
+        var delivery = new EmailDelivery(resend, new EmailTemplateRouter("https://vestyy.com"), "Vestyy <hi@vestyy.com>");
         var event = new HashMap<>(Map.of("type", "listing-published", "deliveryId", UUID.randomUUID().toString(),
                 "recipient", "seller@example.com", "listingTitle", "Shirt"));
         assertThrows(IllegalArgumentException.class, () -> delivery.send(event));

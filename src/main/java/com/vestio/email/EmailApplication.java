@@ -16,7 +16,7 @@ public final class EmailApplication {
             return new EmailDelivery(Resend.builder().apiKey(key).connectTimeout(Duration.ofSeconds(3))
                     .readTimeout(Duration.ofSeconds(5)).build(),
                     new EmailTemplateRouter(System.getenv().getOrDefault("EMAIL_SITE_URL", "https://vestyy.com")),
-                    System.getenv().getOrDefault("EMAIL_FROM", "Vestio <onboarding@vestyy.com>"));
+                    System.getenv().getOrDefault("EMAIL_FROM", "Vestyy <onboarding@vestyy.com>"));
         } catch (Exception failure) {
             throw new IllegalStateException("Email service configuration failed");
         }

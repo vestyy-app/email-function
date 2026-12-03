@@ -56,7 +56,7 @@ PINs for auth mail); restrict queue access and retain it only for incident recov
 | Variable | Value |
 | --- | --- |
 | `RESEND_API_KEY_SECRET_ARN` | Secrets Manager ARN containing the raw Resend API key |
-| `EMAIL_FROM` | Verified sender, default `Vestio <onboarding@vestyy.com>` |
+| `EMAIL_FROM` | Verified sender, default `Vestyy <onboarding@vestyy.com>` |
 | `EMAIL_SITE_URL` | Absolute HTTPS URL, default `https://vestyy.com` |
 | `AWS_REGION` | Standard Lambda runtime region |
 

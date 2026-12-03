@@ -21,9 +21,9 @@ public final class ListingPublishedTemplate implements EmailTemplate<ListingPubl
         UUID listingId = arguments.listingId();
         String url = siteUrl.replaceAll("/+$", "") + "/listings/" + listingId;
         String content = EmailLayout.interpolate(body, Map.of("listingTitle", EmailLayout.escape(title), "listingUrl", EmailLayout.escape(url)));
-        return layout.message("Vestio — votre annonce est en ligne", "Votre annonce est prête à être découverte.",
+        return layout.message("Vestyy — votre annonce est en ligne", "Votre annonce est prête à être découverte.",
                 "VOTRE ANNONCE EST PUBLIÉE", "Votre pièce commence une nouvelle histoire", content,
-                "Votre annonce « " + title + " » est maintenant publiée sur Vestio.\nConsultez votre annonce : " + url + "\n");
+                "Votre annonce « " + title + " » est maintenant publiée sur Vestyy.\nConsultez votre annonce : " + url + "\n");
     }
 
     public record Arguments(UUID listingId, String listingTitle) {

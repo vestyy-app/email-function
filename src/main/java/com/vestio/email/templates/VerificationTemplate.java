@@ -17,10 +17,10 @@ public final class VerificationTemplate implements EmailTemplate<VerificationTem
     public EmailMessage render(Arguments arguments) {
         String pin = arguments.pin();
         String content = EmailLayout.interpolate(body, Map.of("pin", EmailLayout.escape(pin)));
-        String text = "Votre code de confirmation Vestio : " + pin
+        String text = "Votre code de confirmation Vestyy : " + pin
                 + "\nIl expire dans 10 minutes. Seul le dernier code envoyé est valide."
-                + "\nSi vous n’avez pas demandé ce code, vous pouvez ignorer cet e-mail.\n\nL’équipe Vestio\n";
-        return layout.message("Vestio — confirmez votre adresse e-mail",
+                + "\nSi vous n’avez pas demandé ce code, vous pouvez ignorer cet e-mail.\n\nL’équipe Vestyy\n";
+        return layout.message("Vestyy — confirmez votre adresse e-mail",
                 "Votre code de confirmation expire dans 10 minutes.",
                 "CONFIRMATION DE VOTRE COMPTE", "Confirmez votre adresse e-mail", content, text);
     }
