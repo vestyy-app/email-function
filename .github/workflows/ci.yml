@@ -103,7 +103,7 @@ jobs:
       needs.jacoco.result == 'success'
     uses: yola-org/shared-workflows/.github/workflows/reusable-docker-ecr.yml@main
     with:
-      image-name: vestio/email
+      image-name: vestio/email-function
       platforms: linux/amd64
       provenance: 'false'
       version: ${{ needs.version.outputs.version }}
@@ -144,7 +144,7 @@ jobs:
       - name: Bump image tag in aws-infra
         uses: yola-org/shared-workflows/.github/actions/bump-infra-tag@main
         with:
-          component: email
+          component: email-function
           tf-var-key: email_image_tag
           version: ${{ needs.version.outputs.version }}
           repository: yola-org/aws-infra
