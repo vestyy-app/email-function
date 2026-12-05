@@ -1,6 +1,6 @@
 # Email Lambda pipeline.
 #
-# Shared logic lives in yola-org/shared-workflows. Verification jobs run
+# Shared logic lives in vestyy-app/shared-workflows. Verification jobs run
 # concurrently. Release jobs run on pushes to main.
 
 name: CI
@@ -26,14 +26,14 @@ jobs:
     name: Calculate version
     permissions:
       contents: write
-    uses: yola-org/shared-workflows/.github/workflows/reusable-version.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-version.yml@main
     with:
       tag: false
       commit-message: ${{ github.event.pull_request.title || '' }}
 
   gradle:
     name: Gradle
-    uses: yola-org/shared-workflows/.github/workflows/reusable-gradle.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-gradle.yml@main
     secrets:
       PACKAGES_READ_TOKEN: ${{ secrets.INFRA_GITHUB_TOKEN }}
     with:
@@ -44,7 +44,7 @@ jobs:
 
   spotbugs-main:
     name: SpotBugs main
-    uses: yola-org/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
     secrets:
       PACKAGES_READ_TOKEN: ${{ secrets.INFRA_GITHUB_TOKEN }}
     with:
@@ -53,7 +53,7 @@ jobs:
 
   spotbugs-test:
     name: SpotBugs test
-    uses: yola-org/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
     secrets:
       PACKAGES_READ_TOKEN: ${{ secrets.INFRA_GITHUB_TOKEN }}
     with:
@@ -62,7 +62,7 @@ jobs:
 
   spotless:
     name: Spotless
-    uses: yola-org/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
     secrets:
       PACKAGES_READ_TOKEN: ${{ secrets.INFRA_GITHUB_TOKEN }}
     with:
@@ -70,7 +70,7 @@ jobs:
 
   jacoco:
     name: JaCoCo
-    uses: yola-org/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-gradle-check.yml@main
     secrets:
       PACKAGES_READ_TOKEN: ${{ secrets.INFRA_GITHUB_TOKEN }}
     with:
@@ -83,7 +83,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: yola-org/shared-workflows/.github/workflows/reusable-release-gate.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-release-gate.yml@main
     with:
       base-branch: main
       require-merged-pr: false
@@ -101,7 +101,7 @@ jobs:
       needs.spotbugs-test.result == 'success' &&
       needs.spotless.result == 'success' &&
       needs.jacoco.result == 'success'
-    uses: yola-org/shared-workflows/.github/workflows/reusable-docker-ecr.yml@main
+    uses: vestyy-app/shared-workflows/.github/workflows/reusable-docker-ecr.yml@main
     with:
       image-name: vestyy/email-function
       platforms: linux/amd64
@@ -128,7 +128,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
       - name: Create and push tag
-        uses: yola-org/shared-workflows/.github/actions/version-tag@main
+        uses: vestyy-app/shared-workflows/.github/actions/version-tag@main
         with:
           version: ${{ needs.version.outputs.version }}
           git-tag: ${{ needs.version.outputs.git_tag }}
@@ -142,12 +142,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Bump image tag in aws-infra
-        uses: yola-org/shared-workflows/.github/actions/bump-infra-tag@main
+        uses: vestyy-app/shared-workflows/.github/actions/bump-infra-tag@main
         with:
           component: email-function
           tf-var-key: email_function_image_tag
           version: ${{ needs.version.outputs.version }}
-          repository: yola-org/aws-infra
+          repository: vestyy-app/cloud-infrastructure
           target-branch: dev
           target-file: release.tfvars
           env-label: dev

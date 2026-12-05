@@ -73,7 +73,7 @@ docker build -f docker/Dockerfile -t vestyy/email-function:0.1.0 .
 ```
 
 The handler is `com.vestio.email.EmailLambdaHandler`. CI reuses
-`yola-org/shared-workflows` for checks, ECR releases, tagging and an infra version
+`vestyy-app/shared-workflows` for checks, ECR releases, tagging and an infra version
 bump using `email_function_image_tag`. Configure the same AWS/ECR and `INFRA_GITHUB_TOKEN`
 secrets/variables as the optimizer repository. This project has no GitHub remote
 yet; choose/create its repository before enabling CI. Existing ECR repositories
