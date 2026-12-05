@@ -36,7 +36,7 @@ class EmailDeliveryTest {
                         .render(new ListingPublishedTemplate.Arguments(UUID.randomUUID(), "<img> $1 {{content}}")));
         for (var message : messages) {
             assertTrue(message.html().startsWith("<!doctype html>"));
-            assertTrue(message.html().contains("vestio<span"));
+            assertTrue(message.html().contains("https://static.vestyy.com/static/logo.png"));
             assertFalse(message.html().contains("{{heading}}"));
             assertFalse(message.text().isBlank());
         }

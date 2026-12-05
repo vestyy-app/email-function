@@ -21,11 +21,11 @@ class EmailTemplateRouterTest {
 
         var pin = Map.of("pin", "012345", "expiresAt", Instant.now().plusSeconds(600).toString());
         var verification = router.render("verification", pin).orElseThrow();
-        assertTrue(verification.subject().contains("confirmez"));
+        assertTrue(verification.subject().contains("Confirmez"));
         assertTrue(verification.html().contains("012345"));
         assertTrue(verification.text().contains("012345"));
         var reset = router.render("password-reset", pin).orElseThrow();
-        assertTrue(reset.subject().contains("réinitialisez"));
+        assertTrue(reset.subject().contains("Réinitialisez"));
         assertTrue(reset.html().contains("012345"));
 
         // A password-changed message requires no PIN or other template's fields.
@@ -40,6 +40,14 @@ class EmailTemplateRouterTest {
         assertTrue(published.html().contains("Chemise &lt;&amp;&gt; {{content}} $1"));
         assertTrue(published.html().contains("https://vestyy.com/listings/" + listingId));
         assertTrue(published.text().contains("Chemise <&> {{content}} $1"));
+
+        for (var message : new EmailMessage[]{welcome, verification, reset, changed, published}) {
+            assertFalse(message.subject().toLowerCase(java.util.Locale.ROOT).contains("vestio"));
+            assertFalse(message.subject().toLowerCase(java.util.Locale.ROOT).contains("vestyy"));
+            assertTrue(message.html().contains("<title>" + EmailLayout.escape(message.subject()) + "</title>"));
+            assertTrue(message.html().contains("src=\"https://static.vestyy.com/static/logo.png\""));
+            assertFalse(message.html().contains("vestio<span"));
+        }
     }
 
     @Test

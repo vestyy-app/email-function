@@ -26,7 +26,7 @@ public final class WelcomeTemplate implements EmailTemplate<WelcomeTemplate.Argu
                 + "Explorez Vestio : " + siteUrl + "\n\n"
                 + "Votre adresse e-mail est confirmée. Vous pouvez vous connecter et profiter de Vestio.\n\n"
                 + "À très vite,\nL’équipe Vestio\n";
-        return layout.message("Bienvenue chez Vestio — votre dressing a de l’avenir",
+        return layout.message("Bienvenue — votre dressing a de l’avenir",
                 "Votre compte est prêt. Une nouvelle histoire commence pour votre dressing.",
                 "BIENVENUE DANS LA COMMUNAUTÉ", "Votre dressing. Une nouvelle histoire.", content, text);
     }
