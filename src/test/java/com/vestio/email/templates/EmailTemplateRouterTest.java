@@ -51,6 +51,24 @@ class EmailTemplateRouterTest {
     }
 
     @Test
+    void storeInvitationsUseDifferentAccountAndSignupActionsAndEscapeNames() throws Exception {
+        var router = new EmailTemplateRouter("https://vestyy.com/");
+        var id = UUID.randomUUID();
+        var fields = Map.of("invitationId", id.toString(), "storeName", "Sage <&>", "inviterName", "Nora <&>", "role", "EDITOR", "recipient", "invitee@example.com");
+        var existing = router.render("store-invitation", fields).orElseThrow();
+        var signup = router.render("store-invitation-signup", fields).orElseThrow();
+        assertTrue(existing.html().contains("/stores/invitations?invitation=" + id));
+        assertFalse(existing.html().contains("mode=register"));
+        assertTrue(signup.html().contains("/auth?mode=register"));
+        assertTrue(signup.text().contains("Créez un compte"));
+        assertTrue(signup.text().contains("invitee@example.com"));
+        assertNotEquals(existing.subject(), signup.subject());
+        assertTrue(existing.html().contains("Sage &lt;&amp;&gt;"));
+        assertTrue(existing.html().contains("Nora &lt;&amp;&gt;"));
+        assertThrows(IllegalArgumentException.class, () -> router.render("store-invitation", Map.of()));
+    }
+
+    @Test
     void rejectsMissingOrMalformedArgumentsForTheSelectedTemplate() throws Exception {
         var router = new EmailTemplateRouter("https://vestyy.com");
         for (var type : new String[]{"verification", "password-reset", "listing-published"}) {

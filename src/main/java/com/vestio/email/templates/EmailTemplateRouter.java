@@ -27,6 +27,8 @@ public final class EmailTemplateRouter {
                         fields -> new PasswordResetTemplate.Arguments(required(fields, "pin"), expiry(fields))),
                 "password-changed", new Binding<>(new PasswordChangedTemplate(layout, siteUrl),
                         fields -> new PasswordChangedTemplate.Arguments()),
+                "store-invitation", new Binding<>(new StoreInvitationTemplate(layout, siteUrl, false), EmailTemplateRouter::storeInvitation),
+                "store-invitation-signup", new Binding<>(new StoreInvitationTemplate(layout, siteUrl, true), EmailTemplateRouter::storeInvitation),
                 "listing-published", new Binding<>(new ListingPublishedTemplate(layout, siteUrl),
                         fields -> new ListingPublishedTemplate.Arguments(UUID.fromString(required(fields, "listingId")),
                                 required(fields, "listingTitle"))));
@@ -36,6 +38,11 @@ public final class EmailTemplateRouter {
         var template = templates.get(type);
         if (template == null) throw new IllegalArgumentException("Unsupported email type");
         return template.render(fields);
+    }
+
+    private static StoreInvitationTemplate.Arguments storeInvitation(Map<String, String> fields) {
+        return new StoreInvitationTemplate.Arguments(UUID.fromString(required(fields, "invitationId")), required(fields, "storeName"),
+                required(fields, "inviterName"), required(fields, "role"), required(fields, "recipient"));
     }
 
     static String required(Map<String, String> fields, String key) {

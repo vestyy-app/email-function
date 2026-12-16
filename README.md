@@ -104,3 +104,7 @@ account activation/listing publication. There is no transactional outbox, so a
 process crash or initial invocation failure after commit may lose a request.
 Secret rotation requires recycling warm email Lambda environments (publish/update
 its configuration), since the SDK client and credential are cached per environment.
+
+## Store invitations
+
+`store-invitation` opens `/stores/invitations` for a registered recipient to accept or decline. `store-invitation-signup` instead opens the registration form and instructs the recipient to create and verify an account with the invited email address, then sign in. Both variants require `invitationId`, `storeName`, `inviterName`, `role` (`MANAGER` or `EDITOR`), and the normal `recipient` and `deliveryId` envelope fields. Dynamic text is escaped. The email does not grant access; the authenticated backend response endpoint does. No invitation expiry is imposed.
