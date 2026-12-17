@@ -21,8 +21,7 @@ public final class StoreInvitationTemplate implements EmailTemplate<StoreInvitat
     @Override
     public EmailMessage render(Arguments arguments) {
         String role = switch (arguments.role()) {
-            case "MANAGER" -> "gestionnaire";
-            case "EDITOR" -> "éditeur";
+            case "MANAGER", "EDITOR" -> "gestionnaire"; // Accept messages queued before the role migration.
             default -> throw new IllegalArgumentException("Invalid invitation role");
         };
         String url = signup ? siteUrl + "/auth?mode=register" : siteUrl + "/stores/invitations?invitation=" + arguments.invitationId();

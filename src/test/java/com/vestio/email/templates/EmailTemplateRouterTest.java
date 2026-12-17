@@ -63,6 +63,8 @@ class EmailTemplateRouterTest {
         assertTrue(signup.text().contains("Créez un compte"));
         assertTrue(signup.text().contains("invitee@example.com"));
         assertNotEquals(existing.subject(), signup.subject());
+        assertTrue(existing.text().contains("gestionnaire"));
+        assertFalse(existing.text().contains("éditeur"));
         assertTrue(existing.html().contains("Sage &lt;&amp;&gt;"));
         assertTrue(existing.html().contains("Nora &lt;&amp;&gt;"));
         assertThrows(IllegalArgumentException.class, () -> router.render("store-invitation", Map.of()));
